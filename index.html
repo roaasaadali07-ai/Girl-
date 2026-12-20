@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>غِلام ستوديو | سكين كير، ميك أب، تلبيس وشوبينج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf6f8;
+      --surface: #ffffff;
+      --primary: #4a2534;
+      --accent: #d97a99;
+      --gold: #d6be96;
+      --gold-soft: #f5ecdc;
+      --muted: #8a707a;
+      --border: rgba(217, 122, 153, 0.25);
+      --shadow: 0 12px 30px rgba(74, 37, 52, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Readex Pro', sans-serif;
+      background: radial-gradient(circle at top right, #fff0f5, var(--bg) 55%, #f9f1e7);
+      color: var(--primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .header-inner {
+      max-width: 900px; margin: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand {
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem; font-weight: 700; color: var(--primary);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .brand span { color: var(--accent); }
+    .wallet {
+      background: linear-gradient(135deg, #fffdf9, var(--gold-soft));
+      border: 1px solid var(--gold);
+      padding: 6px 14px; border-radius: 999px;
+      font-weight: 700; font-size: 0.92rem; color: var(--primary);
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(214, 190, 150, 0.35);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 900px; width: 100%; margin: auto;
+      padding: 16px 14px 90px;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px;
+      align-items: start;
+    }
+
+    /* Stage (Avatar Display) */
+    .stage-card {
+      background: linear-gradient(180deg, #fff5f8 0%, #fceef3 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .glow-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--gold);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; color: var(--primary);
+    }
+    .avatar-wrap {
+      width: 100%; max-width: 280px; aspect-ratio: 3 / 4;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .avatar-wrap svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 12px 20px rgba(74, 37, 52, 0.12));
+      transition: all 0.35s ease;
+    }
+    .sparkle {
+      position: absolute; font-size: 1.4rem; pointer-events: none;
+      animation: popFade 0.9s ease forwards;
+    }
+    @keyframes popFade {
+      0% { transform: scale(0.3) translateY(0); opacity: 0; }
+      50% { transform: scale(1.2) translateY(-18px); opacity: 1; }
+      100% { transform: scale(0.8) translateY(-40px); opacity: 0; }
+    }
+    .stage-actions {
+      display: flex; gap: 8px; width: 100%; margin-top: 10px;
+    }
+    .btn {
+      flex: 1; border: none; border-radius: 999px; padding: 10px 14px;
+      font-family: inherit; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6e374e);
+      color: #fff; box-shadow: 0 8px 18px rgba(74, 37, 52, 0.2);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f3e6cf, var(--gold));
+      color: var(--primary);
+    }
+
+    /* Controls Panel */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 410px;
+    }
+    .panel-title {
+      font-family: 'Amiri', serif; font-size: 1.65rem; margin-bottom: 4px; color: var(--primary);
+    }
+    .panel-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Grid Items */
+    .items-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
+    }
+    .item-btn {
+      background: #fdf8fa; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; font-family: inherit; font-size: 0.78rem; font-weight: 600;
+      color: var(--primary); transition: all 0.2s ease;
+      position: relative;
+    }
+    .item-btn:hover, .item-btn.active {
+      border-color: var(--accent); background: #fff0f5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(217, 122, 153, 0.2);
+    }
+    .item-btn.done {
+      background: #f0fff6; border-color: #7cc99b;
+    }
+    .item-icon { font-size: 1.6rem; }
+    .price-tag {
+      font-size: 0.7rem; background: var(--gold-soft); border: 1px solid var(--gold);
+      padding: 2px 7px; border-radius: 99px;
+    }
+
+    /* Color Swatches */
+    .swatch-group { margin-bottom: 14px; }
+    .swatch-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; display: block; color: var(--primary); }
+    .swatches { display: flex; gap: 9px; flex-wrap: wrap; }
+    .swatch {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid #fff; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+      transition: transform 0.15s ease;
+    }
+    .swatch:hover, .swatch.active { transform: scale(1.16); outline: 2px solid var(--primary); }
+
+    /* Bottom Navigation (Mobile App Feel) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: center; gap: 8px; padding: 8px 10px;
+    }
+    .nav-btn {
+      flex: 1; max-width: 140px; border: none; background: transparent;
+      font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      color: var(--muted); padding: 6px 4px; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .nav-btn span.ico { font-size: 1.25rem; }
+    .nav-btn.active {
+      background: #fff0f5; color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: var(--primary); color: #fff; padding: 9px 20px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .tab-pane { display: none; animation: fadeIn 0.3s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 720px) {
+      main { grid-template-columns: 1fr; }
+      .avatar-wrap { max-width: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">غِلام ستوديو<span>.</span></div>
+      <div class="wallet">🪙 <span id="coins">150</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Avatar Stage -->
+    <section class="stage-card" id="stageCard">
+      <div class="glow-badge">✨ النضارة: <span id="glowPct">25%</span></div>
+      <div class="avatar-wrap" id="avatarWrap">
+        <svg viewBox="0 0 260 350" xmlns="http://www.w3.org/2000/svg">
+          <!-- Back Hair -->
+          <path id="hairBack" d="M62 110 C55 40, 205 40, 198 110 L212 225 C175 240, 85 240, 48 225 Z" fill="#3c261c"/>
+          <!-- Neck -->
+          <rect x="114" y="180" width="32" height="36" rx="12" fill="#f3c6b2"/>
+          <!-- Dress / Outfit -->
+          <path id="dressBody" d="M84 214 L176 214 L208 338 L52 338 Z" fill="#e89ab3"/>
+          <path id="dressTrim" d="M84 214 Q130 232 176 214 L172 224 Q130 242 88 224 Z" fill="#d6be96"/>
+          <!-- Arms -->
+          <path d="M84 218 Q62 260 66 300" stroke="#f3c6b2" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <path d="M176 218 Q198 260 194 300" stroke="#f3c6b2" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <!-- Face -->
+          <ellipse id="faceSkin" cx="130" cy="126" rx="54" ry="64" fill="#f7d0be"/>
+          <!-- Skincare Blemishes (fade out with skincare) -->
+          <g id="blemishes" opacity="0.85">
+            <circle cx="102" cy="138" r="3" fill="#e08989"/>
+            <circle cx="156" cy="134" r="2.8" fill="#e08989"/>
+            <circle cx="112" cy="154" r="2.2" fill="#e08989"/>
+            <circle cx="148" cy="150" r="2.5" fill="#e08989"/>
+          </g>
+          <!-- Face Mask overlay -->
+          <ellipse id="faceMask" cx="130" cy="132" rx="48" ry="52" fill="#a8e6cf" opacity="0"/>
+          <!-- Blush -->
+          <ellipse id="blushL" cx="98" cy="140" rx="12" ry="6" fill="#e87a98" opacity="0.25"/>
+          <ellipse id="blushR" cx="162" cy="140" rx="12" ry="6" fill="#e87a98" opacity="0.25"/>
+          <!-- Eyeshadow -->
+          <ellipse id="shadowL" cx="106" cy="116" rx="13" ry="6" fill="#c98bb9" opacity="0.3"/>
+          <ellipse id="shadowR" cx="154" cy="116" rx="13" ry="6" fill="#c98bb9" opacity="0.3"/>
+          <!-- Eyes -->
+          <g>
+            <ellipse cx="106" cy="120" rx="9" ry="7" fill="#fff"/>
+            <circle id="eyeL" cx="106" cy="120" r="4.8" fill="#4a3123"/>
+            <circle cx="107.5" cy="118.5" r="1.6" fill="#fff"/>
+            <ellipse cx="154" cy="120" rx="9" ry="7" fill="#fff"/>
+            <circle id="eyeR" cx="154" cy="120" r="4.8" fill="#4a3123"/>
+            <circle cx="155.5" cy="118.5" r="1.6" fill="#fff"/>
+          </g>
+          <!-- Eyebrows -->
+          <path d="M94 106 Q106 101 117 107" stroke="#3c261c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M143 107 Q154 101 166 106" stroke="#3c261c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Lips -->
+          <path id="lips" d="M117 156 Q130 166 143 156 Q130 152 117 156 Z" fill="#d96c87"/>
+          <!-- Front Hair / Bangs -->
+          <path id="hairFront" d="M74 108 C82 58, 178 58, 186 108 C166 78, 114 76, 74 108 Z" fill="#3c261c"/>
+          <!-- Bag / Accessory -->
+          <g id="bagItem" opacity="0">
+            <path d="M188 265 Q200 245 212 265" stroke="#d6be96" stroke-width="3" fill="none"/>
+            <rect x="178" y="265" width="44" height="36" rx="8" fill="#4a2534" stroke="#d6be96" stroke-width="2"/>
+          </g>
+          <!-- Crown / Accessory -->
+          <path id="crownItem" d="M104 68 L112 46 L130 60 L148 46 L156 68 Z" fill="#e6c875" stroke="#b38e32" stroke-width="1.5" opacity="0"/>
+        </svg>
+      </div>
+      <div class="stage-actions">
+        <button class="btn btn-gold" onclick="photoshoot()">📸 جلسة تصوير (+30🪙)</button>
+        <button class="btn btn-primary" onclick="resetLook()">إعادة ضبط</button>
+      </div>
+    </section>
+
+    <!-- Controls Panel -->
+    <section class="panel-card">
+      <!-- 1. Skincare -->
+      <div id="tab-skincare" class="tab-pane active">
+        <h2 class="panel-title">روتين السكين كير</h2>
+        <p class="panel-sub">طبّقي الخطوات لزيادة النضارة واكسبي كوينز!</p>
+        <div class="items-grid">
+          <button class="item-btn" onclick="doSkincare('cleanse', this)">
+            <span class="item-icon">🫧</span>
+            <span>غسول رغوي</span>
+            <span class="price-tag">+15 🪙</span>
+          </button>
+          <button class="item-btn" onclick="doSkincare('mask', this)">
+            <span class="item-icon">🧖‍♀️</span>
+            <span>ماسك نعناع</span>
+            <span class="price-tag">+20 🪙</span>
+          </button>
+          <button class="item-btn" onclick="doSkincare('serum', this)">
+            <span class="item-icon">✨</span>
+            <span>سيروم فيتامين</span>
+            <span class="price-tag">+25 🪙</span>
+          </button>
+          <button class="item-btn" onclick="doSkincare('cream', this)">
+            <span class="item-icon">🧴</span>
+            <span>مرطب يومي</span>
+            <span class="price-tag">+20 🪙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Makeup -->
+      <div id="tab-makeup" class="tab-pane">
+        <h2 class="panel-title">صالون الميك أب</h2>
+        <p class="panel-sub">اختاري الدرجات اللي تليق على الإطلالة.</p>
+        <div class="swatch-group">
+          <span class="swatch-label">أحمر الشفاه (الروج)</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#d96c87" onclick="setMakeup('lips','#d96c87')"></div>
+            <div class="swatch" style="background:#b02a37" onclick="setMakeup('lips','#b02a37')"></div>
+            <div class="swatch" style="background:#c47b6e" onclick="setMakeup('lips','#c47b6e')"></div>
+            <div class="swatch" style="background:#9e4c6b" onclick="setMakeup('lips','#9e4c6b')"></div>
+            <div class="swatch" style="background:#e89aa8" onclick="setMakeup('lips','#e89aa8')"></div>
+          </div>
+        </div>
+        <div class="swatch-group">
+          <span class="swatch-label">الآيشادو (ظلال العيون)</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#c98bb9" onclick="setMakeup('shadow','#c98bb9')"></div>
+            <div class="swatch" style="background:#d4a373" onclick="setMakeup('shadow','#d4a373')"></div>
+            <div class="swatch" style="background:#8d99ae" onclick="setMakeup('shadow','#8d99ae')"></div>
+            <div class="swatch" style="background:#e5b3a3" onclick="setMakeup('shadow','#e5b3a3')"></div>
+          </div>
+        </div>
+        <div class="swatch-group">
+          <span class="swatch-label">البلاشر</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#e87a98" onclick="setMakeup('blush','#e87a98')"></div>
+            <div class="swatch" style="background:#f28f79" onclick="setMakeup('blush','#f28f79')"></div>
+            <div class="swatch" style="background:#d87ca6" onclick="setMakeup('blush','#d87ca6')"></div>
+          </div>
+        </div>
+        <div class="swatch-group">
+          <span class="swatch-label">العدسات</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#4a3123" onclick="setMakeup('eyes','#4a3123')"></div>
+            <div class="swatch" style="background:#4a7c59" onclick="setMakeup('eyes','#4a7c59')"></div>
+            <div class="swatch" style="background:#4b79a1" onclick="setMakeup('eyes','#4b79a1')"></div>
+            <div class="swatch" style="background:#7d6b7d" onclick="setMakeup('eyes','#7d6b7d')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Dress Up -->
+      <div id="tab-dress" class="tab-pane">
+        <h2 class="panel-title">غرفة التلبيس</h2>
+        <p class="panel-sub">غيّري الفساتين ولون الشعر براحتك.</p>
+        <div class="swatch-group">
+          <span class="swatch-label">لون الشعر</span>
+          <div class="swatches">
+            <div class="swatch" style="background:#3c261c" onclick="setHair('#3c261c')"></div>
+            <div class="swatch" style="background:#1c1c1c" onclick="setHair('#1c1c1c')"></div>
+            <div class="swatch" style="background:#8d5524" onclick="setHair('#8d5524')"></div>
+            <div class="swatch" style="background:#d4a373" onclick="setHair('#d4a373')"></div>
+            <div class="swatch" style="background:#6d3b47" onclick="setHair('#6d3b47')"></div>
+          </div>
+        </div>
+        <span class="swatch-label">الفساتين</span>
+        <div class="items-grid" id="wardrobeGrid"></div>
+      </div>
+
+      <!-- 4. Shopping -->
+      <div id="tab-shop" class="tab-pane">
+        <h2 class="panel-title">البوتيك والشوبينج</h2>
+        <p class="panel-sub">اشتري قطع VIP فاخرة بالكوينز اللي جمعتيها!</p>
+        <div class="items-grid" id="shopGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="openTab('skincare', this)"><span class="ico">🫧</span>سكين كير</button>
+    <button class="nav-btn" onclick="openTab('makeup', this)"><span class="ico">💄</span>ميك أب</button>
+    <button class="nav-btn" onclick="openTab('dress', this)"><span class="ico">👗</span>تلبيس</button>
+    <button class="nav-btn" onclick="openTab('shop', this)"><span class="ico">🛍️</span>شوبينج</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let coins = 150;
+    let glow = 25;
+    const doneSteps = new Set();
+
+    const outfits = [
+      { id: 'pink', name: 'فستان وردي', color: '#e89ab3', owned: true, price: 0, icon: '🎀' },
+      { id: 'cream', name: 'فستان كريمي', color: '#efe1c6', owned: true, price: 0, icon: '🤍' },
+      { id: 'burgundy', name: 'فستان عنابي', color: '#6e2639', owned: false, price: 80, icon: '🍷' },
+      { id: 'emerald', name: 'فستان زمردي', color: '#2b6b59', owned: false, price: 100, icon: '💚' },
+      { id: 'black', name: 'سهرة أسود VIP', color: '#231f20', owned: false, price: 140, icon: '🖤' }
+    ];
+
+    const accessories = [
+      { id: 'bag', name: 'شنطة سهرة ذهبية', owned: false, price: 70, icon: '👜' },
+      { id: 'crown', name: 'تاج أميرات ذهبي', owned: false, price: 120, icon: '👑' }
+    ];
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function updateCoins(delta) {
+      coins += delta;
+      document.getElementById('coins').textContent = coins;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function spawnSparkle() {
+      const wrap = document.getElementById('avatarWrap');
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.textContent = '✨';
+      s.style.left = (25 + Math.random() * 50) + '%';
+      s.style.top = (20 + Math.random() * 40) + '%';
+      wrap.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    }
+
+    function doSkincare(step, btn) {
+      if (doneSteps.has(step)) { showToast('طبّقتي الخطوة دي بالفعل ✨'); return; }
+      doneSteps.add(step);
+      btn.classList.add('done');
+
+      if (step === 'cleanse') { glow = Math.min(100, glow + 15); updateCoins(15); }
+      if (step === 'mask') {
+        glow = Math.min(100, glow + 20); updateCoins(20);
+        document.getElementById('faceMask').setAttribute('opacity', '0.65');
+        setTimeout(() => document.getElementById('faceMask').setAttribute('opacity', '0'), 1400);
+      }
+      if (step === 'serum') { glow = Math.min(100, glow + 25); updateCoins(25); }
+      if (step === 'cream') { glow = Math.min(100, glow + 15); updateCoins(20); }
+
+      document.getElementById('glowPct').textContent = glow + '%';
+      const blemishOp = Math.max(0, 1 - (glow / 100));
+      document.getElementById('blemishes').setAttribute('opacity', blemishOp.toFixed(2));
+      spawnSparkle(); spawnSparkle();
+      showToast('بشرتك بتلمع! أخدتي كوينز 🪙');
+    }
+
+    function setMakeup(part, color) {
+      if (part === 'lips') document.getElementById('lips').setAttribute('fill', color);
+      if (part === 'shadow') {
+        document.getElementById('shadowL').setAttribute('fill', color);
+        document.getElementById('shadowR').setAttribute('fill', color);
+      }
+      if (part === 'blush') {
+        document.getElementById('blushL').setAttribute('fill', color);
+        document.getElementById('blushR').setAttribute('fill', color);
+      }
+      if (part === 'eyes') {
+        document.getElementById('eyeL').setAttribute('fill', color);
+        document.getElementById('eyeR').setAttribute('fill', color);
+      }
+      spawnSparkle();
+    }
+
+    function setHair(color) {
+      document.getElementById('hairBack').setAttribute('fill', color);
+      document.getElementById('hairFront').setAttribute('fill', color);
+      spawnSparkle();
+    }
+
+    function renderWardrobeAndShop() {
+      const wGrid = document.getElementById('wardrobeGrid');
+      const sGrid = document.getElementById('shopGrid');
+      wGrid.innerHTML = '';
+      sGrid.innerHTML = '';
+
+      outfits.forEach(o => {
+        if (o.owned) {
+          const btn = document.createElement('button');
+          btn.className = 'item-btn';
+          btn.innerHTML = `<span class="item-icon">${o.icon}</span><span>${o.name}</span>`;
+          btn.onclick = () => { document.getElementById('dressBody').setAttribute('fill', o.color); spawnSparkle(); };
+          wGrid.appendChild(btn);
+        } else {
+          const btn = document.createElement('button');
+          btn.className = 'item-btn';
+          btn.innerHTML = `<span class="item-icon">${o.icon}</span><span>${o.name}</span><span class="price-tag">${o.price} 🪙</span>`;
+          btn.onclick = () => buyItem(o, 'outfit');
+          sGrid.appendChild(btn);
+        }
+      });
+
+      accessories.forEach(a => {
+        if (a.owned) {
+          const btn = document.createElement('button');
+          btn.className = 'item-btn';
+          btn.innerHTML = `<span class="item-icon">${a.icon}</span><span>${a.name}</span>`;
+          btn.onclick = () => {
+            const el = document.getElementById(a.id === 'bag' ? 'bagItem' : 'crownItem');
+            el.setAttribute('opacity', el.getAttribute('opacity') === '1' ? '0' : '1');
+            spawnSparkle();
+          };
+          wGrid.appendChild(btn);
+        } else {
+          const btn = document.createElement('button');
+          btn.className = 'item-btn';
+          btn.innerHTML = `<span class="item-icon">${a.icon}</span><span>${a.name}</span><span class="price-tag">${a.price} 🪙</span>`;
+          btn.onclick = () => buyItem(a, 'acc');
+          sGrid.appendChild(btn);
+        }
+      });
+
+      if (!sGrid.children.length) {
+        sGrid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted); font-size:0.85rem;">اشتريتِ كل قطع البوتيك الفاخرة!</p>`;
+      }
+    }
+
+    function buyItem(item, type) {
+      if (coins < item.price) { showToast('محتاجة كوينز أكتر! اعملي جلسة تصوير 📸'); return; }
+      updateCoins(-item.price);
+      item.owned = true;
+      if (type === 'outfit') document.getElementById('dressBody').setAttribute('fill', item.color);
+      else document.getElementById(item.id === 'bag' ? 'bagItem' : 'crownItem').setAttribute('opacity', '1');
+      spawnSparkle(); spawnSparkle();
+      showToast(`مبروك! اشتريتِ ${item.name} 🛍️`);
+      renderWardrobeAndShop();
+    }
+
+    function photoshoot() {
+      updateCoins(30);
+      spawnSparkle(); spawnSparkle(); spawnSparkle();
+      showToast('إطلالة خيالية! كسبتي +30 كوينز 📸');
+    }
+
+    function resetLook() {
+      document.getElementById('dressBody').setAttribute('fill', '#e89ab3');
+      setHair('#3c261c');
+      setMakeup('lips', '#d96c87');
+      setMakeup('eyes', '#4a3123');
+      document.getElementById('bagItem').setAttribute('opacity', '0');
+      document.getElementById('crownItem').setAttribute('opacity', '0');
+      showToast('رجعنا الإطلالة الأساسية');
+    }
+
+    renderWardrobeAndShop();
+  </script>
+</body>
+</html>
